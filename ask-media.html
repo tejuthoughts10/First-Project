@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ASK Media — Premium Printing Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #F26522;
+      --orange-deep: #D4511A;
+      --orange-light: #FF8C4A;
+      --orange-pale: #FFF0E8;
+      --white: #FFFFFF;
+      --off-white: #FDF8F4;
+      --dark: #1C1008;
+      --text: #3D2B1A;
+      --muted: #9A7B66;
+      --border: #F0DDD0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--off-white); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: var(--white);
+      border-bottom: 2px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      box-shadow: 0 2px 24px rgba(242,101,34,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+    .logo-box {
+      width: 44px; height: 44px;
+      background: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+    }
+    .logo-text span { color: var(--orange); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--orange);
+      transition: width 0.25s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .btn-nav {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 0.6rem 1.6rem;
+      border-radius: 0;
+      font-weight: 600 !important;
+    }
+    .btn-nav::after { display: none !important; }
+    .btn-nav:hover { background: var(--orange-deep) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--off-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 72px 5% 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Big diagonal stripe */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%; right: -5%;
+      width: 55%;
+      height: 130%;
+      background: var(--orange);
+      clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 0;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(242,101,34,0.12);
+      border-left: 3px solid var(--orange);
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 440px;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      padding: 1rem 2.4rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+      border: 2px solid var(--orange);
+    }
+    .btn-primary:hover { background: var(--orange-deep); border-color: var(--orange-deep); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      padding: 1rem 2.4rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      border: 2px solid var(--dark);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+    /* Hero right side */
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 5rem 0;
+    }
+
+    .hero-card {
+      background: var(--white);
+      width: 300px;
+      padding: 1.8rem;
+      box-shadow: 0 8px 40px rgba(28,16,8,0.15);
+    }
+    .hero-card.offset { transform: translateX(40px) translateY(-10px); }
+    .hero-card.offset2 { transform: translateX(-20px); }
+
+    .hc-icon {
+      width: 42px; height: 42px;
+      background: var(--orange-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .hc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+    .hc-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .hc-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* ─── TICKER ─── */
+    .ticker {
+      background: var(--dark);
+      padding: 0.9rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: tickerMove 25s linear infinite;
+    }
+    .ticker-track span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.7);
+      margin: 0 2rem;
+    }
+    .ticker-track span.dot { color: var(--orange); font-style: normal; margin: 0 0.5rem; font-size: 1.2rem; }
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    section { padding: 6rem 5%; }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 32px; height: 2px;
+      background: var(--orange);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+    .section-title span { color: var(--orange); }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--white); }
+
+    .services-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+    .services-intro p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+
+    .service-card {
+      padding: 2.2rem 1.8rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: background 0.3s;
+    }
+    .service-card:nth-child(4n) { border-right: none; }
+    .service-card:nth-last-child(-n+4) { border-bottom: none; }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { background: var(--orange-pale); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .svc-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .svc-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+    .svc-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+    .svc-desc {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--off-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 500px;
+    }
+    .about-bg-box {
+      position: absolute;
+      inset: 0;
+      background: var(--orange);
+      clip-path: polygon(0 0, 90% 0, 100% 10%, 100% 100%, 10% 100%, 0 90%);
+    }
+    .about-inner {
+      position: absolute;
+      top: 24px; left: 24px; right: -24px; bottom: -24px;
+      background: var(--dark);
+      clip-path: polygon(0 0, 90% 0, 100% 10%, 100% 100%, 10% 100%, 0 90%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 3rem;
+    }
+    .about-big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .about-big-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+    .about-divider {
+      width: 40px; height: 2px;
+      background: var(--orange);
+      opacity: 0.4;
+    }
+
+    .about-content .section-title { margin-bottom: 1.2rem; }
+    .about-content p {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    .astat {
+      background: var(--white);
+      padding: 1.4rem 1rem;
+      text-align: center;
+    }
+    .astat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .astat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── WHY US ─── */
+    #why {
+      background: var(--orange);
+      padding: 6rem 5%;
+    }
+    #why .section-eyebrow { color: rgba(255,255,255,0.7); }
+    #why .section-eyebrow::before { background: rgba(255,255,255,0.5); }
+    #why .section-title { color: var(--white); }
+    #why .section-title span { color: var(--dark); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 2rem;
+      transition: background 0.3s;
+    }
+    .why-card:hover { background: rgba(255,255,255,0.2); }
+    .why-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .why-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .why-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* ─── PRODUCTS ─── */
+    #products { background: var(--white); }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+    }
+    .product-item {
+      background: var(--white);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .product-item:hover { background: var(--off-white); }
+    .product-item.featured {
+      background: var(--dark);
+      grid-row: span 2;
+    }
+
+    .product-emoji { font-size: 2.5rem; margin-bottom: 1.2rem; display: block; }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .product-item.featured .product-name { color: var(--white); }
+    .product-desc {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .product-item.featured .product-desc { color: rgba(255,255,255,0.6); }
+    .product-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border-bottom: 1px solid var(--orange);
+      padding-bottom: 1px;
+    }
+    .product-item.featured .product-tag { color: var(--orange-light); border-color: var(--orange-light); }
+
+    .product-featured-badge {
+      position: absolute;
+      top: 2rem; right: -1.5rem;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 2.5rem;
+      transform: rotate(45deg);
+    }
+
+    /* ─── PROCESS ─── */
+    #process { background: var(--off-white); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 4rem;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 10%; right: 10%;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--orange) 0, var(--orange) 8px, transparent 8px, transparent 16px);
+    }
+    .pstep {
+      text-align: center;
+      padding: 0 1rem;
+      position: relative;
+    }
+    .pstep-num {
+      width: 72px; height: 72px;
+      background: var(--white);
+      border: 2px solid var(--orange);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--orange);
+      margin: 0 auto 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .pstep.active .pstep-num {
+      background: var(--orange);
+      color: var(--white);
+    }
+    .pstep-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .pstep-desc {
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--white); }
+
+    .testi-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+    .testi-highlight {
+      background: var(--orange);
+      padding: 2.5rem;
+      color: var(--white);
+      position: sticky;
+      top: 90px;
+    }
+    .testi-hl-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      line-height: 1;
+      opacity: 0.3;
+      margin-bottom: 0.5rem;
+    }
+    .testi-hl-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .testi-hl-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .testi-hl-role {
+      font-size: 0.78rem;
+      opacity: 0.7;
+    }
+    .testi-stars { color: var(--accent2); font-size: 0.85rem; margin-bottom: 0.5rem; letter-spacing: 0.1em; }
+
+    .testi-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .testi-item {
+      border: 1px solid var(--border);
+      padding: 1.8rem;
+      transition: border-color 0.2s;
+    }
+    .testi-item:hover { border-color: var(--orange); }
+    .testi-item-stars { color: var(--orange); font-size: 0.78rem; margin-bottom: 0.8rem; }
+    .testi-item-text {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .testi-item-author {
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .testi-avatar {
+      width: 38px; height: 38px;
+      background: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--white);
+    }
+    .testi-name { font-size: 0.88rem; font-weight: 600; color: var(--dark); }
+    .testi-role { font-size: 0.75rem; color: var(--muted); }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--dark); padding: 6rem 5%; }
+    #gallery .section-eyebrow { color: var(--orange); }
+    #gallery .section-eyebrow::before { background: var(--orange); }
+    #gallery .section-title { color: var(--white); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 4px;
+      margin-top: 3rem;
+    }
+    .gallery-item {
+      background: #2a1a0e;
+      border: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 2.5rem;
+      color: var(--orange);
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item:hover { background: #3d2610; }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      font-weight: 500;
+    }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+    .gallery-item:hover::after { border-color: var(--orange); }
+
+    /* ─── PRICING ─── */
+    #pricing { background: var(--off-white); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+    .price-card {
+      background: var(--white);
+      padding: 2.8rem 2.2rem;
+      position: relative;
+    }
+    .price-card.featured {
+      background: var(--orange);
+    }
+    .feat-label {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      background: var(--dark);
+      color: var(--orange);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 1.2rem;
+    }
+    .plan-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+    .price-card.featured .plan-name { color: rgba(255,255,255,0.7); }
+    .plan-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .price-card.featured .plan-price { color: var(--white); }
+    .plan-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 2rem; }
+    .price-card.featured .plan-note { color: rgba(255,255,255,0.7); }
+
+    .plan-features { list-style: none; margin-bottom: 2rem; }
+    .plan-features li {
+      font-size: 0.86rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .price-card.featured .plan-features li {
+      border-color: rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9);
+    }
+    .plan-features li::before { content: '✓'; color: var(--orange); font-weight: bold; flex-shrink: 0; }
+    .price-card.featured .plan-features li::before { color: var(--white); }
+
+    .btn-plan {
+      display: block;
+      text-align: center;
+      padding: 0.9rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--orange);
+      color: var(--orange);
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-plan:hover { background: var(--orange); color: var(--white); }
+    .price-card.featured .btn-plan {
+      background: var(--white);
+      border-color: var(--white);
+      color: var(--orange);
+    }
+    .price-card.featured .btn-plan:hover { background: var(--dark); border-color: var(--dark); color: var(--white); }
+
+    /* ─── CTA STRIP ─── */
+    .cta-strip {
+      background: var(--dark);
+      padding: 5rem 5%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 3rem;
+    }
+    .cta-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .cta-strip h2 em { font-style: italic; color: var(--orange); }
+    .cta-strip p {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      margin-top: 3.5rem;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .cd-icon {
+      width: 40px; height: 40px;
+      background: var(--orange-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .cd-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.2rem;
+    }
+    .cd-value {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--off-white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--orange); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      padding: 4rem 5% 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr repeat(3, 1fr);
+      gap: 3rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .logo-text { color: var(--white); }
+    .footer-brand p {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.4);
+      max-width: 260px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .social-btn:hover { background: var(--orange); }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.4rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.7rem; }
+    .footer-col a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.25);
+    }
+    .footer-bottom span b { color: var(--orange); font-weight: 600; }
+
+    /* ─── ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      nav { padding: 0 4%; }
+      .hero { grid-template-columns: 1fr; padding-bottom: 4rem; }
+      .hero::before { display: none; }
+      .hero-right { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      #about { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .product-item.featured { grid-row: auto; }
+      .process-steps { grid-template-columns: repeat(3, 1fr); }
+      .process-steps::before { display: none; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide, .gallery-item.tall { grid-column: auto; grid-row: auto; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .testi-layout { grid-template-columns: 1fr; }
+      .testi-highlight { position: static; }
+      .cta-strip { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: 4rem 4%; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ░░ NAV ░░ -->
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-box">ASK</div>
+      <span class="logo-text">ASK <span>Media</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn-nav">Get a Quote</a></li>
+    </ul>
+  </nav>
+
+  <!-- ░░ HERO ░░ -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">✦ Premium Printing Services</div>
+      <h1>Print That<br>Makes an<br><em>Impression</em></h1>
+      <p class="hero-sub">
+        ASK Media delivers high-quality printing solutions for businesses and individuals — from business cards to banners, brochures to packaging.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get a Free Quote</a>
+        <a href="#services" class="btn-outline">Explore Services</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card offset">
+        <div class="hc-icon">🖨️</div>
+        <div class="hc-title">Offset Printing</div>
+        <div class="hc-desc">Crisp, vibrant prints for high-volume orders with unmatched colour accuracy.</div>
+        <span class="hc-tag">Most Popular</span>
+      </div>
+      <div class="hero-card offset2">
+        <div class="hc-icon">⚡</div>
+        <div class="hc-title">Same-Day Delivery</div>
+        <div class="hc-desc">Rush orders accepted. Hyderabad delivery within 24 hours for select products.</div>
+        <span class="hc-tag">Fast Turnaround</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░ TICKER ░░ -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Business Cards</span><span class="dot">◆</span>
+      <span>Flex Banners</span><span class="dot">◆</span>
+      <span>Brochures & Leaflets</span><span class="dot">◆</span>
+      <span>Corporate Stationery</span><span class="dot">◆</span>
+      <span>Packaging & Labels</span><span class="dot">◆</span>
+      <span>Event Materials</span><span class="dot">◆</span>
+      <span>Canvas Printing</span><span class="dot">◆</span>
+      <span>UV Digital Printing</span><span class="dot">◆</span>
+      <!-- duplicate -->
+      <span>Business Cards</span><span class="dot">◆</span>
+      <span>Flex Banners</span><span class="dot">◆</span>
+      <span>Brochures & Leaflets</span><span class="dot">◆</span>
+      <span>Corporate Stationery</span><span class="dot">◆</span>
+      <span>Packaging & Labels</span><span class="dot">◆</span>
+      <span>Event Materials</span><span class="dot">◆</span>
+      <span>Canvas Printing</span><span class="dot">◆</span>
+      <span>UV Digital Printing</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- ░░ SERVICES ░░ -->
+  <section id="services">
+    <div class="services-intro">
+      <div>
+        <div class="section-eyebrow">What We Offer</div>
+        <h2 class="section-title">All Your<br><span>Print Needs</span><br>Under One Roof</h2>
+      </div>
+      <p>From concept to delivery, ASK Media handles every stage of the print process — with state-of-the-art equipment and a team obsessed with quality.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="svc-num">01</div>
+        <span class="svc-icon">🖨️</span>
+        <div class="svc-name">Offset Printing</div>
+        <div class="svc-desc">Mass-volume, photographic quality printing ideal for books, magazines, catalogues, and more.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">02</div>
+        <span class="svc-icon">⚡</span>
+        <div class="svc-name">Digital Printing</div>
+        <div class="svc-desc">Fast turnaround, small-to-medium runs with vibrant full-colour output and no setup costs.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">03</div>
+        <span class="svc-icon">🏷️</span>
+        <div class="svc-name">Label & Sticker Printing</div>
+        <div class="svc-desc">Custom product labels, stickers, and decals for every industry — waterproof & durable options.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">04</div>
+        <span class="svc-icon">🎨</span>
+        <div class="svc-name">Large Format Printing</div>
+        <div class="svc-desc">Flex banners, backdrops, hoardings, and vinyl wraps for events, retail, and outdoor advertising.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">05</div>
+        <span class="svc-icon">📦</span>
+        <div class="svc-name">Packaging Printing</div>
+        <div class="svc-desc">Custom boxes, bags, and packaging solutions with premium finishes — foiling, embossing, UV spot.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">06</div>
+        <span class="svc-icon">👕</span>
+        <div class="svc-name">Promotional Merchandise</div>
+        <div class="svc-desc">T-shirts, mugs, pens, notebooks — branded corporate gifts and event merchandise at scale.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">07</div>
+        <span class="svc-icon">✒️</span>
+        <div class="svc-name">Design Services</div>
+        <div class="svc-desc">In-house design team for artwork creation, file preparation, and pre-press proofing.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">08</div>
+        <span class="svc-icon">🚚</span>
+        <div class="svc-name">Delivery & Dispatch</div>
+        <div class="svc-desc">Same-day and express delivery across Hyderabad. Pan-India shipping via trusted courier partners.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ ABOUT ░░ -->
+  <section id="about">
+    <div class="about-visual">
+      <div class="about-bg-box"></div>
+      <div class="about-inner">
+        <div class="about-big-num">15+</div>
+        <div class="about-big-label">Years of Printing<br>Excellence</div>
+        <div class="about-divider"></div>
+        <div class="about-big-num">10K+</div>
+        <div class="about-big-label">Happy Clients<br>Served</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">Crafting <span>Quality</span><br>Since 2009</h2>
+      <p>ASK Media was founded in Hyderabad with a simple belief — every business deserves print that represents them perfectly. From a single press to a full-scale facility, we've grown by putting quality and client trust at the heart of everything we do.</p>
+      <p>Today, we serve startups, SMEs, corporates, and agencies across Hyderabad and India — delivering consistent, vibrant, on-time print products that make brands look their best.</p>
+      <div class="about-stats">
+        <div class="astat reveal">
+          <div class="astat-num">10K+</div>
+          <div class="astat-label">Clients</div>
+        </div>
+        <div class="astat reveal">
+          <div class="astat-num">15+</div>
+          <div class="astat-label">Years Experience</div>
+        </div>
+        <div class="astat reveal">
+          <div class="astat-num">50+</div>
+          <div class="astat-label">Print Products</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ WHY US ░░ -->
+  <section id="why">
+    <div class="section-eyebrow">Why ASK Media</div>
+    <h2 class="section-title">The <span>Difference</span> Is in<br>the Details</h2>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">🎯</span>
+        <div class="why-title">Colour-Accurate Proofing</div>
+        <div class="why-desc">Every job is proofed before production. What you approve is exactly what you receive — no colour surprises.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">⚡</span>
+        <div class="why-title">Fast Turnaround</div>
+        <div class="why-desc">Rush orders? No problem. We offer same-day and next-day options for most products in Hyderabad.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">💎</span>
+        <div class="why-title">Premium Finishes</div>
+        <div class="why-desc">Matte, gloss, soft-touch, UV spot, foil stamping — we offer finishing options that elevate any print job.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">📐</span>
+        <div class="why-title">Any Size, Any Volume</div>
+        <div class="why-desc">From single-piece samples to 1,00,000 unit bulk orders — same quality attention regardless of quantity.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🤝</span>
+        <div class="why-title">Dedicated Account Manager</div>
+        <div class="why-desc">Every client gets a single point of contact who understands their brand and delivers consistently.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🌿</span>
+        <div class="why-title">Eco-Friendly Options</div>
+        <div class="why-desc">FSC-certified papers, soy-based inks, and sustainable packaging for environmentally conscious brands.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ PRODUCTS ░░ -->
+  <section id="products">
+    <div class="products-header">
+      <div>
+        <div class="section-eyebrow">Our Products</div>
+        <h2 class="section-title">Popular <span>Print Products</span></h2>
+      </div>
+      <a href="#contact" class="btn-outline">View All Products →</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-item featured">
+        <div class="product-featured-badge">Best Seller</div>
+        <span class="product-emoji">💼</span>
+        <div class="product-name">Business Cards</div>
+        <div class="product-desc">Single/double sided, Matt or Gloss, Round corners, Spot UV, Foil options. Starting ₹499 for 100 pcs.</div>
+        <span class="product-tag">From ₹499 →</span>
+      </div>
+      <div class="product-item reveal">
+        <span class="product-emoji">📄</span>
+        <div class="product-name">Brochures & Leaflets</div>
+        <div class="product-desc">Tri-fold, bi-fold, Z-fold. A4 / A5 / DL sizes in 130gsm–350gsm art paper.</div>
+        <span class="product-tag">Get Quote →</span>
+      </div>
+      <div class="product-item reveal">
+        <span class="product-emoji">🏳️</span>
+        <div class="product-name">Flex Banners</div>
+        <div class="product-desc">Outdoor & indoor banners, standees, and backdrops. UV & weather-resistant inks.</div>
+        <span class="product-tag">Get Quote →</span>
+      </div>
+      <div class="product-item reveal">
+        <span class="product-emoji">✉️</span>
+        <div class="product-name">Corporate Stationery</div>
+        <div class="product-desc">Letterheads, envelopes, notepads, invoice books — complete office stationery kits.</div>
+        <span class="product-tag">Get Quote →</span>
+      </div>
+      <div class="product-item reveal">
+        <span class="product-emoji">📅</span>
+        <div class="product-name">Calendars & Diaries</div>
+        <div class="product-desc">Desk, wall, and pocket calendars. Perfect for year-end corporate gifting.</div>
+        <span class="product-tag">Get Quote →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ PROCESS ░░ -->
+  <section id="process">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">From <span>Order</span> to Your Door</h2>
+    <div class="process-steps">
+      <div class="pstep active reveal">
+        <div class="pstep-num">1</div>
+        <div class="pstep-title">Submit Your Order</div>
+        <div class="pstep-desc">Call, WhatsApp, or fill our online form with your product specs and quantity.</div>
+      </div>
+      <div class="pstep reveal">
+        <div class="pstep-num">2</div>
+        <div class="pstep-title">Share Your Artwork</div>
+        <div class="pstep-desc">Send print-ready files or let our design team create artwork from scratch.</div>
+      </div>
+      <div class="pstep reveal">
+        <div class="pstep-num">3</div>
+        <div class="pstep-title">Approve the Proof</div>
+        <div class="pstep-desc">We send a digital proof for your approval before going to press.</div>
+      </div>
+      <div class="pstep reveal">
+        <div class="pstep-num">4</div>
+        <div class="pstep-title">Production</div>
+        <div class="pstep-desc">Our presses go to work — with quality checks at every stage of production.</div>
+      </div>
+      <div class="pstep reveal">
+        <div class="pstep-num">5</div>
+        <div class="pstep-title">Delivery</div>
+        <div class="pstep-desc">Packaged carefully and delivered to your doorstep on time, every time.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ TESTIMONIALS ░░ -->
+  <section id="testimonials">
+    <div class="section-eyebrow">Client Love</div>
+    <h2 class="section-title">What Our <span>Clients</span> Say</h2>
+    <div class="testi-layout">
+      <div class="testi-highlight">
+        <div class="testi-hl-quote">"</div>
+        <div class="testi-hl-text">ASK Media has been our go-to print partner for 5 years. Consistent quality, fast delivery, and the team always goes the extra mile for us.</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-hl-name">Rajesh Agarwal</div>
+        <div class="testi-hl-role">MD, Agarwal Enterprises</div>
+      </div>
+      <div class="testi-list">
+        <div class="testi-item reveal">
+          <div class="testi-item-stars">★★★★★</div>
+          <div class="testi-item-text">"Ordered 5000 brochures for a trade fair — delivered in 48 hours, colours were perfect, and the paper quality was excellent."</div>
+          <div class="testi-item-author">
+            <div class="testi-avatar">PK</div>
+            <div>
+              <div class="testi-name">Priya Krishnamurthy</div>
+              <div class="testi-role">Marketing Head, TechVision</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-item reveal">
+          <div class="testi-item-stars">★★★★★</div>
+          <div class="testi-item-text">"Best flex banner printing in Hyderabad. Crystal-clear print, strong material, and pickup was ready same day. Highly recommend!"</div>
+          <div class="testi-item-author">
+            <div class="testi-avatar">SM</div>
+            <div>
+              <div class="testi-name">Suresh Manda</div>
+              <div class="testi-role">Owner, Manda Event Decors</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-item reveal">
+          <div class="testi-item-stars">★★★★★</div>
+          <div class="testi-item-text">"The team helped us design and print our entire product packaging range. The foil finish on our boxes looks absolutely premium."</div>
+          <div class="testi-item-author">
+            <div class="testi-avatar">NR</div>
+            <div>
+              <div class="testi-name">Nandini Reddy</div>
+              <div class="testi-role">Founder, Bloom Organics</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ GALLERY ░░ -->
+  <section id="gallery">
+    <div class="section-eyebrow">Our Work</div>
+    <h2 class="section-title">Printed with <span>Precision</span></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item wide">
+        <span>💼</span><span class="gallery-label">Business Cards</span>
+      </div>
+      <div class="gallery-item">
+        <span>📄</span><span class="gallery-label">Brochures</span>
+      </div>
+      <div class="gallery-item tall">
+        <span>🏳️</span><span class="gallery-label">Banners</span>
+      </div>
+      <div class="gallery-item">
+        <span>📦</span><span class="gallery-label">Packaging</span>
+      </div>
+      <div class="gallery-item">
+        <span>👕</span><span class="gallery-label">Merchandise</span>
+      </div>
+      <div class="gallery-item">
+        <span>✉️</span><span class="gallery-label">Stationery</span>
+      </div>
+      <div class="gallery-item">
+        <span>📅</span><span class="gallery-label">Calendars</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ PRICING ░░ -->
+  <section id="pricing">
+    <div class="section-eyebrow">Our Plans</div>
+    <h2 class="section-title">Simple <span>Pricing</span>,<br>No Surprises</h2>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">₹999</div>
+        <div class="plan-note">Minimum order value</div>
+        <ul class="plan-features">
+          <li>Business Cards (100 pcs)</li>
+          <li>1 Product Type</li>
+          <li>Standard Paper & Finish</li>
+          <li>3–5 Day Delivery</li>
+          <li>Email Support</li>
+        </ul>
+        <a href="#contact" class="btn-plan">Order Now</a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="feat-label">Most Popular</div>
+        <div class="plan-name">Business</div>
+        <div class="plan-price">₹4,999</div>
+        <div class="plan-note">Ideal for SMEs & startups</div>
+        <ul class="plan-features">
+          <li>Any 3 Print Products</li>
+          <li>Premium Paper Options</li>
+          <li>Matte / Gloss / Soft-Touch</li>
+          <li>1–2 Day Delivery</li>
+          <li>Dedicated Account Manager</li>
+          <li>Free Basic Design</li>
+        </ul>
+        <a href="#contact" class="btn-plan">Order Now</a>
+      </div>
+      <div class="price-card reveal">
+        <div class="plan-name">Corporate</div>
+        <div class="plan-price">Custom</div>
+        <div class="plan-note">For high-volume needs</div>
+        <ul class="plan-features">
+          <li>Unlimited Products</li>
+          <li>Bulk Pricing Discounts</li>
+          <li>Foiling, Embossing, UV Spot</li>
+          <li>Same-Day Rush Available</li>
+          <li>Priority Support & SLA</li>
+          <li>Free Full Design Service</li>
+        </ul>
+        <a href="#contact" class="btn-plan">Get a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ CTA STRIP ░░ -->
+  <div class="cta-strip">
+    <div>
+      <h2>Ready to Print<br><em>Something Great?</em></h2>
+      <p>Call us, WhatsApp us, or fill the form — we'll get back within 30 minutes.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <a href="tel:+919876543210" class="btn-primary" style="text-align:center;">📞 Call Now</a>
+      <a href="https://wa.me/919876543210" class="btn-outline" style="text-align:center;border-color:rgba(255,255,255,0.3);color:#fff;">💬 WhatsApp Us</a>
+    </div>
+  </div>
+
+  <!-- ░░ CONTACT ░░ -->
+  <section id="contact">
+    <div class="section-eyebrow">Get in Touch</div>
+    <h2 class="section-title">Request a <span>Free Quote</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's Talk Print</h3>
+        <div class="contact-detail">
+          <div class="cd-icon">📍</div>
+          <div>
+            <div class="cd-label">Address</div>
+            <div class="cd-value">ASK Media, Plot No. 45, Jubilee Hills,<br>Hyderabad – 500033, Telangana</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">📞</div>
+          <div>
+            <div class="cd-label">Phone</div>
+            <div class="cd-value">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">✉️</div>
+          <div>
+            <div class="cd-label">Email</div>
+            <div class="cd-value">orders@askmedia.in</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">🕐</div>
+          <div>
+            <div class="cd-label">Working Hours</div>
+            <div class="cd-value">Mon–Sat: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 3:00 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name"/>
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@company.com"/>
+        </div>
+        <div class="form-group">
+          <label>Product Required</label>
+          <select>
+            <option>Select a product...</option>
+            <option>Business Cards</option>
+            <option>Brochures / Leaflets</option>
+            <option>Flex Banners</option>
+            <option>Corporate Stationery</option>
+            <option>Packaging</option>
+            <option>Calendars / Diaries</option>
+            <option>Promotional Merchandise</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quantity</label>
+            <input type="text" placeholder="e.g. 500 pcs"/>
+          </div>
+          <div class="form-group">
+            <label>Deadline</label>
+            <input type="date"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Additional Details</label>
+          <textarea rows="4" placeholder="Size, finish, paper type, design requirements..."></textarea>
+        </div>
+        <button type="button" class="btn-primary" style="border:none;cursor:pointer;width:100%;padding:1.1rem;">Send Quote Request →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-box">ASK</div>
+          <span class="logo-text">ASK <span>Media</span></span>
+        </a>
+        <p>Hyderabad's trusted printing partner since 2009. Quality print, on-time delivery, and service that makes you feel valued.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">ig</a>
+          <a href="#" class="social-btn">wa</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Offset Printing</a></li>
+          <li><a href="#">Digital Printing</a></li>
+          <li><a href="#">Large Format</a></li>
+          <li><a href="#">Label Printing</a></li>
+          <li><a href="#">Packaging</a></li>
+          <li><a href="#">Design Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">Business Cards</a></li>
+          <li><a href="#">Brochures</a></li>
+          <li><a href="#">Banners</a></li>
+          <li><a href="#">Stationery</a></li>
+          <li><a href="#">Calendars</a></li>
+          <li><a href="#">Merchandise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Our Work</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <b>ASK Media</b>. All rights reserved. Hyderabad, Telangana.</span>
+      <span>Privacy Policy · Terms of Use</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 70);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Nav shrink on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.height = window.scrollY > 60 ? '60px' : '72px';
+    });
+
+    // Form submit feedback
+    document.querySelector('button[type="button"]').addEventListener('click', function () {
+      this.textContent = '✓ Quote Request Sent!';
+      this.style.background = '#1C1008';
+      setTimeout(() => {
+        this.textContent = 'Send Quote Request →';
+        this.style.background = '';
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>
